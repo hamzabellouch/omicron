@@ -4,6 +4,9 @@
 An open-source Android media downloader built with Jetpack Compose, powered by yt-dlp, FFmpeg, QuickJS, and Aria2c.
 </p>
 
+> [!NOTE]
+> Omicron will be always free for everyone, and open source in the future!
+
 <div align="center">
   <img src="Images/Omicron.png" alt="Omicron" width="800"/>
 </div>
