@@ -1,11 +1,12 @@
 # Omicron
 <h3 align="center">One Link. Infinite Media. Maximum Speed.</h3>
 <p align="center">
-An open-source Android media downloader built with Jetpack Compose, powered by yt-dlp, FFmpeg, QuickJS, and Aria2c.
+An open-source Android media downloader built with Jetpack Compose, powered by yt-dlp, gallery-dl, FFmpeg, QuickJS, and aria2c.
 </p>
 
 > [!NOTE]
 > Omicron will be always free for everyone, and open source in the future!
+
 
 <div align="center">
   <img src="Images/Omicron.png" alt="Omicron" width="800"/>
@@ -14,7 +15,7 @@ An open-source Android media downloader built with Jetpack Compose, powered by y
 ## Overview
 
 **Omicron** is a powerful, user-friendly, and beautifully designed media downloader for Android.  
-Powered by `yt-dlp`, it allows users to download videos, audio files, and entire playlists from hundreds of supported platforms while offering complete control over formats, subtitles, metadata, and custom commands.
+Powered by `yt-dlp` and `gallery-dl`, it allows users to download videos, audio files, images, and entire playlists from 1,000+ supported platforms while offering complete control over formats, subtitles, metadata, and custom commands.
 
 Omicron is built using modern Android technologies and follows the principles of **Modern Android Development (MAD)** to ensure high performance, stability, and a seamless user experience.
 
@@ -46,18 +47,18 @@ Omicron UI & Features :
 
 <br>
 
-## ⭐ Features - Supported +1000 platform
+## ⭐ Features - 1,000+ Supported Platforms
 
 Examples of popular platforms :
 
-| Platform | Engine Used | Video Support | Audio Extraction | Subtitles & Metadata | Download Speed & Acceleration |
+| Platform | Engine Used | Video & Media Support | Audio Extraction | Subtitles & Metadata | Download Speed & Acceleration |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **YouTube** | `yt-dlp` | Full (up to 8K, HDR, 60fps) | Full (Extracted & encoded via FFmpeg) | Automatic / Manual subtitles, embedded thumbnails & tags | **High-Speed** (Accelerated via multi-threaded `aria2c` & throttled bypass) |
-| **Instagram** | `yt-dlp` | Full (Reels, Stories, IGTV, Posts) | Supported (from video posts/reels) | Post captions, cover extraction | **High-Speed** (Supports custom cookies for private content) |
+| **YouTube** | `yt-dlp` | Full (up to 8K, HDR, 60fps) | Full (Extracted & encoded via FFmpeg) | Automatic / Manual subtitles, embedded thumbnails & tags | **High-Speed** (Accelerated via multi-connection `aria2c`) |
+| **Instagram** | `yt-dlp` & `gallery-dl` | Full (Reels, Stories, Videos, Image Posts) | Supported (from video posts/reels) | Post captions, cover extraction | **High-Speed** (Supports custom cookies for private content) |
 | **Facebook** | `yt-dlp` | Full (Watch, Reels, Page videos) | Supported | Basic metadata extraction | **High-Speed** (Multi-quality stream selection) |
-| **TikTok** | `yt-dlp` | Full (Watermark-free download option) | Supported | Creator tags, audio metadata | **Very High-Speed** (Direct CDN links) |
-| **X (Twitter)** | `yt-dlp` | Full (All public video posts & GIFs) | Supported | Tweet text, thumbnail | **High-Speed** |
-| **Reddit** | `yt-dlp` | Full (Muxed video + audio streams via FFmpeg) | Supported | Post metadata | **High-Speed** |
+| **TikTok** | `yt-dlp` | Full (Watermark-free download option) | Supported | Creator tags, audio metadata | **High-Speed** |
+| **X (Twitter)** | `yt-dlp` & `gallery-dl` | Full (Public video posts, GIFs & images) | Supported | Tweet text, thumbnail | **High-Speed** |
+| **Reddit** | `yt-dlp` & `gallery-dl` | Full (Muxed video + audio via FFmpeg & image galleries) | Supported | Post metadata | **High-Speed** |
 
 ### <a name="TechStack"></a> 🛠 Tech Stack & Architecture
 
@@ -65,41 +66,44 @@ Omicron follows modern Android architecture principles for better maintainabilit
 
 * `100% Kotlin & Coroutines / Flow` (Asynchronous programming & reactive state management)
 * `Jetpack Compose` (Declarative UI Toolkit)
-* `Single Activity Architecture` with Compose Navigation
+* `Single-Activity Main UI` with Compose Navigation (plus dedicated share-sheet & crash-report activities)
 * `Material Design 3` & `Dynamic Colors` (Material You theming)
 * `Koin` (Dependency Injection)
-* `Room Database` (Local task and download history storage)
+* `Room Database` (Local download history, command templates, option shortcuts & cookie profiles storage)
 * `MMKV` (High-performance key-value storage)
-* `AndroidX WorkManager` (Background and foreground download worker management)
+* `Kotlinx Serialization` (JSON parsing & backup/export serialization)
+* `AndroidX WorkManager` & `Foreground Service` (Reliable background download execution and progress notifications)
 * `AndroidX DocumentFile` (Storage Access Framework / SAF integration)
 * Core Engines:
-  - `yt-dlp` (Core media extractor & downloader)
+  - `yt-dlp` (Core video, audio & playlist extractor and downloader)
+  - `gallery-dl` (Image & gallery extractor and downloader)
   - `aria2c` (Multi-connection download accelerator)
   - `FFmpeg` (Post-processing, audio extraction, muxing & format conversion)
   - `QuickJS` (Embedded JavaScript engine for extractor challenges)
-  - `Termux Python Runtime` (Native Python execution environment on Android)
+  - `Embedded Python Runtime` (Isolated Termux-based Python environment on Android — no external Termux app required)
 * `Coil` (Image & Thumbnail loading)
 * `OkHttp` (Resilient HTTP networking & API communication)
 
 ## 🔥 Installation
 
+Requires **Android 7.0 (API 24)** or higher.
+
 1. Go to the Releases page:
    https://github.com/hamzabellouch/omicron/releases
 
-2. Download the latest `.apk` file for your device architecture (or universal).
+2. Download the latest `.apk` file for your device architecture (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`, or `universal`).
 
 3. Install the application on your Android device.
 
-4. Make sure that: `Install from unknown sources` is enabled in your Android settings.
+4. Make sure that `Install from unknown sources` is enabled in your Android settings.
 
-## 🔨 Building from Source - Not available yet
+## 🔨 Building from Source
 
-
->To build Omicron locally, make sure you have the latest version of Android Studio installed.
+>To build Omicron locally, make sure you have the latest version of Android Studio and **JDK 21** installed.
 >1. Clone the repository: `git clone https://github.com/hamzabellouch/omicron.git`
 >2. Open the project in Android Studio.
 >3. Sync Gradle dependencies.
->4. Build and run the application on your device or emulator.
+>4. Build and run the `generic` debug variant on your device or emulator (or run `./gradlew assembleGenericDebug`).
 
 > [!WARNING]
 > There is always a possibility of error, so we assume no responsibility for any inaccuracies.
