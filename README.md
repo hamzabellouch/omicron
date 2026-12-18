@@ -97,7 +97,7 @@ Requires **Android 7.0 (API 24)** or higher.
 
 4. Make sure that `Install from unknown sources` is enabled in your Android settings.
 
-## 🔨 Building from Source
+## 🔨 Building from Source - Not available yet
 
 >To build Omicron locally, make sure you have the latest version of Android Studio and **JDK 21** installed.
 >1. Clone the repository: `git clone https://github.com/hamzabellouch/omicron.git`
