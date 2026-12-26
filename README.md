@@ -112,7 +112,7 @@ Requires **Android 7.0 (API 24)** or higher.
 > [!WARNING]
 > There is always a possibility of error, so we assume no responsibility for any inaccuracies.
 
-### <a name="Copyright©2026"></a> Copyright © 2026
+### <a name="Copyright©2027"></a> Copyright © 2026
 
 Thank you for checking out Omicron. If you have any feedback or suggestions, feel free to contact us:
 hamzabellouchcontact@gmail.com
