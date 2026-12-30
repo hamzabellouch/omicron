@@ -10,7 +10,7 @@ An open-source Android media downloader built with Jetpack Compose, powered by y
 > ![Project Progress](https://img.shields.io/badge/Progress-82%25-brightgreen?style=for-the-badge)
 
 > [!IMPORTANT]
-> Omicron will be always free for everyone, and open source in the future!
+> Omicron will be always free for everyone and (open source in the future!)
 
 <div align="center">
   <img src="Images/Omicron.png" alt="Omicron" width="800"/>
